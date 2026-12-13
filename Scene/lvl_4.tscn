@@ -100,7 +100,7 @@ shape = SubResource("RectangleShape2D_gvajb")
 
 [node name="Wall3" type="StaticBody2D" parent="Walls" unique_id=1710437109]
 position = Vector2(511, -20)
-scale = Vector2(7.87, 1)
+scale = Vector2(7.77, 1)
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Walls/Wall3" unique_id=25058878]

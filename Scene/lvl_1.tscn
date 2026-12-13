@@ -6,6 +6,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qv7cy"]
+size = Vector2(381, 285)
+
 [node name="Lvl1" type="Node2D" unique_id=95738678]
 script = ExtResource("1_a6i31")
 
@@ -162,3 +165,12 @@ zoom = Vector2(2, 2)
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("2_a6i31")]
 position = Vector2(304, -152)
 NxtLvl = "uid://bh16gwiggei87"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=244654020]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=345298803]
+position = Vector2(-158.5, 198.5)
+shape = SubResource("RectangleShape2D_qv7cy")
+
+[connection signal="shot" from="Ball" to="." method="_on_ball_shot"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

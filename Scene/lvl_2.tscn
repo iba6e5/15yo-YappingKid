@@ -147,7 +147,7 @@ color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 shape = SubResource("RectangleShape2D_6trk1")
 
 [node name="Ball" parent="." unique_id=2074899867 instance=ExtResource("1_k888d")]
-position = Vector2(-504, 264)
+position = Vector2(-485, 281)
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("4_rh2xb")]
 position = Vector2(552, 90)
@@ -232,4 +232,6 @@ shape = SubResource("RectangleShape2D_6trk1")
 [node name="Diamond" parent="UnvisibleThings" unique_id=1700755909 instance=ExtResource("2_0t4np")]
 position = Vector2(512, -64)
 
+[connection signal="Wasted11" from="Ball" to="." method="_on_ball_wasted_11"]
 [connection signal="body_entered" from="VisToggel" to="." method="_on_vis_toggel_body_entered"]
+[connection signal="Taken" from="UnvisibleThings/Diamond" to="." method="_on_diamond_taken"]

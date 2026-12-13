@@ -23,6 +23,9 @@ var LeftShots: int = 0
 
 @export var MainZoom = Vector2(1.0,1.0)
 
+signal shot
+signal Wasted11
+
 func  _draw():
 	draw_circle(pos,radius,Color("d2d2d2"))
 	
@@ -51,6 +54,8 @@ func _input(event: InputEvent) -> void:
 		if pull.length() > 10:
 			velocity = pull.limit_length(MaxPower)
 			
+			shot.emit()
+			
 			get_tree().call_group("WeirdWall" , "toggle")
 			
 			if Power11 == true and velocity.length() >= 875:
@@ -58,6 +63,8 @@ func _input(event: InputEvent) -> void:
 				PowerOff()
 			
 			else:
+				if Shot11 == true:
+					Wasted11.emit()
 				Shot11 = false
 				queue_redraw()
 			LeftShots -= 1
@@ -65,6 +72,7 @@ func _input(event: InputEvent) -> void:
 			Engine.time_scale = 1.0
 	
 	if event.is_action_pressed("Restart"):
+		Narrator.UnvisHint()
 		get_tree().reload_current_scene()
 	
 	if event.is_action_pressed("Pause"):
@@ -105,6 +113,8 @@ func _physics_process(delta: float) -> void:
 			
 			if velocity == Vector2.ZERO:
 				LeftShots = 2
+				if Shot11 == true:
+					Wasted11.emit()
 				Shot11 = false
 				queue_redraw()
 				

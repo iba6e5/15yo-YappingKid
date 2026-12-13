@@ -213,7 +213,7 @@ color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 shape = SubResource("RectangleShape2D_eb5v3")
 
 [node name="Wall7" type="StaticBody2D" parent="Walls" unique_id=1498451488]
-position = Vector2(-86, 212.00002)
+position = Vector2(-86, 303)
 scale = Vector2(1, 6)
 metadata/_edit_group_ = true
 
