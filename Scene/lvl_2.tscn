@@ -147,7 +147,7 @@ color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 shape = SubResource("RectangleShape2D_6trk1")
 
 [node name="Ball" parent="." unique_id=2074899867 instance=ExtResource("1_k888d")]
-position = Vector2(-485, 281)
+position = Vector2(-486, 281)
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("4_rh2xb")]
 position = Vector2(552, 90)

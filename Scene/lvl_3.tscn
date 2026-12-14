@@ -17,6 +17,15 @@ size = Vector2(116, 84)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7jnp"]
 size = Vector2(163, 107)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qv7cy"]
+size = Vector2(99.125, 156)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qn1ur"]
+size = Vector2(257, 133.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3chxw"]
+size = Vector2(133.5, 116.5)
+
 [node name="Lvl3" type="Node2D" unique_id=1218021804]
 script = ExtResource("1_y7jnp")
 
@@ -316,6 +325,27 @@ shape = SubResource("RectangleShape2D_eby0h")
 position = Vector2(-268.5, 91.5)
 shape = SubResource("RectangleShape2D_y7jnp")
 
+[node name="Area2D3" type="Area2D" parent="." unique_id=788758965]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1129526164]
+position = Vector2(-569.5625, -259)
+shape = SubResource("RectangleShape2D_qv7cy")
+
+[node name="Area2D4" type="Area2D" parent="." unique_id=775273171]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=1980747574]
+position = Vector2(-417, 276.6875)
+shape = SubResource("RectangleShape2D_qn1ur")
+
+[node name="Area2D5" type="Area2D" parent="." unique_id=571935901]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D5" unique_id=331229771]
+position = Vector2(53.75, 94.25)
+shape = SubResource("RectangleShape2D_3chxw")
+
 [connection signal="activated" from="Lever" to="Walls/Door" method="open"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="." method="_on_area_2d_3_body_entered"]
+[connection signal="body_entered" from="Area2D4" to="." method="_on_area_2d_4_body_entered"]
+[connection signal="body_entered" from="Area2D5" to="." method="_on_area_2d_5_body_entered"]

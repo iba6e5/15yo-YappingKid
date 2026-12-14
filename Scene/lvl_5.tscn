@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://f0skhivho761" path="res://Scene/ball.tscn" id="1_2lmpd"]
 [ext_resource type="PackedScene" uid="uid://fel3nq23e461" path="res://Scene/breakble_wall.tscn" id="1_7uqeo"]
+[ext_resource type="Script" uid="uid://cqdq5hgjh653n" path="res://Scripts/lvl_5.gd" id="1_jvun8"]
 [ext_resource type="Script" uid="uid://qhqarr6t4uo" path="res://Scripts/kill_area.gd" id="2_4geer"]
 [ext_resource type="PackedScene" uid="uid://lj2nbx3e56di" path="res://Scene/Door.tscn" id="2_brait"]
 [ext_resource type="PackedScene" uid="uid://b0pobfadggg67" path="res://Scene/weird_wall.tscn" id="3_24cag"]
@@ -21,6 +22,7 @@ size = Vector2(239, 208)
 size = Vector2(177, 94)
 
 [node name="Lvl5" type="Node2D" unique_id=594322021]
+script = ExtResource("1_jvun8")
 metadata/_edit_vertical_guides_ = [-620.0]
 metadata/_edit_horizontal_guides_ = [360.0]
 
@@ -244,6 +246,8 @@ shape = SubResource("RectangleShape2D_4geer")
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("8_g0ipg")]
 position = Vector2(-1171, 163)
+NxtLvl = "uid://7o3v34w20on7"
+end = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1396094066]
 

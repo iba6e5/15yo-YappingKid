@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cpm4jko6e2ewx"]
 
+[ext_resource type="Script" uid="uid://bgcfnsb8kpihx" path="res://Scripts/lvl_4.gd" id="1_75ikb"]
 [ext_resource type="PackedScene" uid="uid://f0skhivho761" path="res://Scene/ball.tscn" id="1_pkumg"]
 [ext_resource type="PackedScene" uid="uid://b0pobfadggg67" path="res://Scene/weird_wall.tscn" id="2_voxmj"]
 [ext_resource type="PackedScene" uid="uid://vdlexhge156r" path="res://Scene/diamond.tscn" id="3_gvajb"]
@@ -12,7 +13,14 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gvajb"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
+size = Vector2(63, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qv7cy"]
+size = Vector2(44, 313)
+
 [node name="Lvl4" type="Node2D" unique_id=844328318]
+script = ExtResource("1_75ikb")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=737021164]
 zoom = Vector2(2, 2)
@@ -336,6 +344,24 @@ position = Vector2(-550, -21)
 DoorSize = Vector2(145, 20)
 MovingOffist = Vector2(-145, 0)
 
+[node name="Area2D" type="Area2D" parent="." unique_id=2018510341]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=589473755]
+position = Vector2(589.5, 48)
+shape = SubResource("RectangleShape2D_eby0h")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1438281292]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1106250068]
+position = Vector2(552, -185)
+shape = SubResource("RectangleShape2D_qv7cy")
+
+[connection signal="Taken" from="Diamond" to="." method="_on_diamond_taken"]
+[connection signal="activated" from="Lever" to="." method="_on_lever_activated"]
 [connection signal="activated" from="Lever" to="Door" method="open"]
+[connection signal="Wasted11" from="Ball" to="." method="_on_ball_wasted_11"]
+[connection signal="activated" from="Lever2" to="." method="_on_lever_2_activated"]
 [connection signal="activated" from="Lever2" to="Door" method="close"]
 [connection signal="activated" from="Lever2" to="Door2" method="open"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

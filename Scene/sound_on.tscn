@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bojgq36rsfpau"]
+
+[ext_resource type="Script" uid="uid://bmimwnouvc4cv" path="res://Scripts/sound_on.gd" id="1_wmagt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_etc3n"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rfms"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4knn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x54pr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1rswc"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="SoundOn" type="Control" unique_id=1898862919]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wmagt")
+
+[node name="Warning" type="Label" parent="." unique_id=897639934]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.216
+anchor_right = 0.5
+anchor_bottom = 0.216
+offset_left = -416.5
+offset_top = -33.91
+offset_right = 416.5
+offset_bottom = 210.09
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+theme_override_constants/line_spacing = -32
+theme_override_font_sizes/font_size = 85
+text = "You need to turn on sound 
+before play!"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="." unique_id=415433742]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.694
+anchor_right = 0.5
+anchor_bottom = 0.694
+offset_left = -43.0
+offset_top = -32.0
+offset_right = 43.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_etc3n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5rfms")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c4knn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_x54pr")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1rswc")
+text = "I did that"
+
+[connection signal="mouse_entered" from="Play" to="." method="_on_play_mouse_entered"]
+[connection signal="mouse_exited" from="Play" to="." method="_on_play_mouse_exited"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

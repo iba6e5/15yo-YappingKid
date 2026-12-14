@@ -10,9 +10,10 @@ config_version=5
 
 [application]
 
-config/name="9NoNameForNow"
-run/main_scene="uid://cbwfw6p077bhv"
+config/name="15yoYappingKid"
+run/main_scene="uid://7o3v34w20on7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.09803922, 0.09803922, 0.09803922, 1)
 config/icon="res://icon.svg"
 
 [autoload]
